@@ -1,0 +1,100 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="text-center pt-4 pb-5">
+    <h1 class="display-5 fw-bold reveal">Comprehensive Summary Dashboard</h1>
+    <p class="lead text-secondary reveal reveal-delay-1">Key metrics and the most influential factors at a glance.</p>
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-md-4 reveal reveal-delay-1">
+        <div class="card shadow-sm h-100 kpi-card">
+            <div class="card-body">
+                <i class="bi bi-person-check-fill fs-1 text-primary-accent"></i>
+                <p class="display-4 fw-bold mt-2">{{ kpi_treatment }}</p>
+                <h6 class="card-subtitle text-muted">Overall Treatment Rate</h6>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 reveal reveal-delay-2">
+        <div class="card shadow-sm h-100 kpi-card">
+            <div class="card-body">
+                <i class="bi bi-diagram-3 fs-1 text-primary-accent"></i>
+                <p class="display-4 fw-bold mt-2">{{ kpi_family_history }}</p>
+                <h6 class="card-subtitle text-muted">Have a Family History</h6>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 reveal reveal-delay-3">
+        <div class="card shadow-sm h-100 kpi-card">
+            <div class="card-body">
+                <i class="bi bi-shield-exclamation fs-1 text-primary-accent"></i>
+                <p class="display-4 fw-bold mt-2">{{ kpi_fear }}</p>
+                <h6 class="card-subtitle text-muted">Fear Negative Consequences</h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12 reveal">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white">
+                <h5 class="card-title mb-0">The Summary: Top 3 Most Influential Factors</h5>
+            </div>
+            <div class="card-body">
+                {{ hero_chart | safe }}
+            </div>
+            <div class="card-footer chart-insight">
+                <strong>Insight:</strong> A family history of mental illness is the strongest predictor of an employee seeking treatment, closely followed by the degree to which their condition interferes with work.
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mt-5 mb-3 reveal section-title">Key Thematic Insights</h3>
+<div class="row g-4">
+    <div class="col-lg-6 reveal reveal-delay-1">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                {{ drivers_chart_2 | safe }}
+            </div>
+            <div class="card-footer chart-insight">
+                <strong>Insight:</strong> Simply offering benefits correlates with a significantly higher rate of employees seeking treatment.
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 reveal reveal-delay-2">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                {{ drivers_chart_1 | safe }}
+            </div>
+            <div class="card-footer chart-insight">
+                <strong>Insight:</strong> The likelihood of seeking treatment dramatically increases when an employee feels their condition "Often" interferes with their work.
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 reveal reveal-delay-1">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                {{ stigma_chart_1 | safe }}
+            </div>
+            <div class="card-footer chart-insight">
+                <strong>Insight:</strong> Stigma is real and measurable; employees are far more likely to fear negative consequences for discussing mental health than physical health.
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 reveal reveal-delay-2">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                {{ stigma_chart_2 | safe }}
+            </div>
+            <div class="card-footer chart-insight">
+                <strong>Insight:</strong> Witnessing negative consequences for others creates a chilling effect, reducing an individual's own likelihood of seeking help.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+{% endblock %}

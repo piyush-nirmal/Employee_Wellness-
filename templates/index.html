@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-5">Employee Wellness: A Data-Driven Presentation</h1>
+    <p class="lead text-muted">Analyzing the factors that shape mental health in the modern workplace. 
+        <br>Select a topic below to explore the insights.
+    </p>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="bi bi-people-fill fs-2 text-primary-accent"></i>
+                <h5 class="card-title mt-3">1. The HR Generalist</h5>
+                <h6 class="card-subtitle mb-2 text-muted">The Lay of the Land</h6>
+            </div>
+            <a href="{{ url_for('presenter_1') }}" class="btn btn-primary stretched-link m-3">View Insights</a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="bi bi-shield-check fs-2 text-primary-accent"></i>
+                <h5 class="card-title mt-3">2. The Benefits Specialist</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Our Support Systems</h6>
+            </div>
+            <a href="{{ url_for('presenter_2') }}" class="btn btn-primary stretched-link m-3">View Insights</a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="bi bi-graph-up-arrow fs-2 text-primary-accent"></i>
+                <h5 class="card-title mt-3">3. The Lead Analyst</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Who Seeks Treatment & Why?</h6>
+            </div>
+            <a href="{{ url_for('presenter_3') }}" class="btn btn-primary stretched-link m-3">View Insights</a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="bi bi-eye-slash fs-2 text-primary-accent"></i>
+                <h5 class="card-title mt-3">4. The Culture Officer</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Perceptions and Fears</h6>
+            </div>
+            <a href="{{ url_for('presenter_4') }}" class="btn btn-primary stretched-link m-3">View Insights</a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="bi bi-building-check fs-2 text-primary-accent"></i>
+                <h5 class="card-title mt-3">5. The Workplace Analyst</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Observed Reality</h6>
+            </div>
+            <a href="{{ url_for('presenter_5') }}" class="btn btn-primary stretched-link m-3">View Insights</a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="bi bi-pc-display-horizontal fs-2 text-primary-accent"></i>
+                <h5 class="card-title mt-3">6. The Modern Workplace Strategist</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Remote Work & Summary</h6>
+            </div>
+            <a href="{{ url_for('presenter_6') }}" class="btn btn-primary stretched-link m-3">View Insights</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

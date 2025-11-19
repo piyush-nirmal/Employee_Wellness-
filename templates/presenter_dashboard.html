@@ -1,0 +1,145 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<style>
+  /* Fonts and colors for headings */
+  h1.display-5 {
+    font-family: 'Inter', sans-serif;
+    color: #000000;
+  }
+  h3.fw-semibold {
+    font-family: 'Inter', sans-serif;
+    color: #d5025d; /* a calming blue */
+  }
+  p.text-muted {
+    font-family: 'Inter', sans-serif;
+    color: #0c0d0e;
+    font-size: 1.1rem;
+  }
+
+  /* Animation for fade-in with delay for question and insight */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation-fill-mode: forwards;
+  }
+  .question {
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+  }
+  .insight {
+    animation-name: fadeInUp;
+    animation-duration: 1s;
+    animation-timing-function: ease-out;
+    /* animation-delay: 1s; */
+  }
+
+  /* Scroll triggered fade-in */
+  .scroll-fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+  }
+  .scroll-fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<div class="text-center pt-4 pb-4 fade-in question">
+    <h1 class="display-5 fw-bold">{{ presenter_name }}</h1>
+    <p class="lead text-secondary">Answering Key Questions with Data to Uncover Employee Wellness Insights</p>
+</div>
+
+<div class="row g-5 align-items-center mb-5 scroll-fade-in" data-scroll>
+    <div class="col-lg-7">
+        <div class="card shadow-sm rounded-4">
+            <div class="card-body fade-in insight">
+                {{ chart1 | safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="p-4 bg-light rounded-4 h-100 d-flex flex-column justify-content-center shadow-sm fade-in insight">
+            <h3 class="fw-semibold mb-3">{{ q1 }}</h3>
+            <p class="text-muted fs-5">
+                This section explores the fundamental demographic and workplace profiles, setting the stage for understanding our workforce makeup and context behind wellness trends.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-5 align-items-center flex-lg-row-reverse mb-5 scroll-fade-in" data-scroll>
+    <div class="col-lg-7">
+        <div class="card shadow-sm rounded-4">
+            <div class="card-body fade-in insight">
+                {{ chart2 | safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="p-4 bg-light rounded-4 h-100 d-flex flex-column justify-content-center shadow-sm fade-in insight">
+            <h3 class="fw-semibold mb-3">{{ q2 }}</h3>
+            <p class="text-muted fs-5">
+                Digging deeper, this insight reveals how specific factors such as environment and personal circumstances influence employee wellness.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-5 align-items-center mb-5 scroll-fade-in" data-scroll>
+    <div class="col-lg-7">
+        <div class="card shadow-sm rounded-4">
+            <div class="card-body fade-in insight">
+                {{ chart3 | safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="p-4 bg-light rounded-4 h-100 d-flex flex-column justify-content-center shadow-sm fade-in insight">
+            <h3 class="fw-semibold mb-3">{{ q3 }}</h3>
+            <p class="text-muted fs-5">
+                This section uncovers key correlations and patterns critical for understanding and improving wellness outcomes across teams.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mt-5">
+    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+        <i class="bi bi-arrow-left me-2"></i> Back to All Topics
+    </a>
+</div>
+
+<script>
+  // Scroll fade-in effect
+  function onScrollFadeIn() {
+    const elements = document.querySelectorAll('[data-scroll]');
+    const windowBottom = window.innerHeight;
+    elements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < windowBottom - 100) {
+        el.classList.add('visible');
+      }
+    });
+  }
+  window.addEventListener('scroll', onScrollFadeIn);
+  window.addEventListener('load', () => {
+    onScrollFadeIn();
+  });
+</script>
+
+{% endblock %}
