@@ -8,7 +8,7 @@ An interactive web application built with Flask and Plotly to analyze and presen
 
 - [Overview](#overview)
 - [How the Project Works](#how-the-project-works)
-- [Architecture & Data Flow](#architecture--data-flow)
+- [Architecture &amp; Data Flow](#architecture--data-flow)
 - [Key Features](#key-features)
 - [Project Structure](#project-structure)
 - [Technology Stack](#technology-stack)
@@ -49,16 +49,17 @@ The Flask app serves as the web server and request handler:
 - **Summary Route (`/summary`)**: Displays a comprehensive dashboard with KPIs and key charts
 
 **Example Flow for Presenter 1:**
+
 ```python
 @app.route('/presenter/1')
 def presenter_1():
     # 1. Call analysis functions
     chart1, chart2 = an.plot_q1_demographics()
     chart3 = an.plot_q3_family_history()
-    
+  
     # 2. Convert to HTML
     chart1_html = chart1.to_html(full_html=False, include_plotlyjs='cdn')
-    
+  
     # 3. Render template with data
     return render_template('presenter_dashboard.html', ...)
 ```
@@ -76,14 +77,15 @@ This module contains all data processing and visualization logic:
 - **Theme Colors**: Defines a consistent color palette for all charts
 
 **Example Analysis Function:**
+
 ```python
 def plot_q8_work_interference_vs_treatment():
     # 1. Create cross-tabulation
     wi_dist = pd.crosstab(df['work_interfere'], df['treatment'], normalize='index').mul(100)
-    
+  
     # 2. Create Plotly chart
     fig = px.bar(wi_dist, x=wi_dist.index, y='Yes', ...)
-    
+  
     # 3. Return figure
     return fig
 ```
@@ -91,22 +93,26 @@ def plot_q8_work_interference_vs_treatment():
 #### **3. Frontend Templates**
 
 **Base Template (`layout.html`):**
+
 - Provides the HTML structure (navbar, footer)
 - Includes Bootstrap CSS/JS, Google Fonts, custom CSS
 - Contains a content block that child templates extend
 
 **Homepage (`index.html`):**
+
 - Displays 6 cards, one for each presenter topic
 - Each card links to its respective presenter route
 - Uses Bootstrap grid system for responsive layout
 
 **Presenter Dashboard (`presenter_dashboard.html`):**
+
 - Reusable template that displays 3 charts per presenter
 - Alternates chart placement (left/right) for visual variety
 - Includes scroll-triggered fade-in animations
 - Displays presenter name and 3 research questions
 
 **Summary Dashboard (`summary_dashboard.html`):**
+
 - Shows KPIs at the top
 - Displays 5 key charts in a comprehensive layout
 - Provides final insights and conclusions
@@ -114,12 +120,14 @@ def plot_q8_work_interference_vs_treatment():
 #### **4. Static Assets**
 
 **CSS (`static/css/style.css`):**
+
 - Defines color palette using CSS variables
 - Styles navbar, buttons, cards
 - Implements fade-in animations
 - Custom typography using Inter font
 
 **JavaScript (`static/js/animations.js`):**
+
 - Uses IntersectionObserver API to detect when elements enter viewport
 - Adds 'active' class to trigger CSS animations
 - Creates smooth scroll-based reveal effects
@@ -259,42 +267,45 @@ Follow these steps to run the project on your local machine.
 ### **Installation Steps**
 
 1. **Navigate to the project directory**:
+
    ```bash
    cd employee_wellness_project
    ```
-
 2. **Create and activate a virtual environment** (Recommended):
-   
+
    **On macOS / Linux:**
+
    ```bash
    python3 -m venv venv
    source venv/bin/activate
    ```
-   
+
    **On Windows:**
+
    ```bash
    python -m venv venv
    .\venv\Scripts\activate
    ```
-
 3. **Install the required dependencies**:
-   
+
    If you have a `requirements.txt` file:
+
    ```bash
    pip install -r requirements.txt
    ```
-   
+
    If not, install manually:
+
    ```bash
    pip install flask pandas plotly
    ```
-
 4. **Run the Flask application**:
+
    ```bash
    python app.py
    ```
-
 5. **Access the application**:
+
    * Once the server is running, you will see a message in the terminal like:
      ```
      * Running on http://127.0.0.1:5000
@@ -335,6 +346,7 @@ Follow these steps to run the project on your local machine.
 ## 🔍 Understanding the Data
 
 The project analyzes the **Employee Mental Health in Tech Survey** dataset, which contains responses about:
+
 - Demographics (age, gender)
 - Workplace characteristics (company size, tech company status, remote work)
 - Mental health history (family history, treatment seeking)
@@ -351,6 +363,7 @@ All analysis functions in `analysis.py` work with this cleaned dataset to answer
 ### **Changing Colors**
 
 Edit `static/css/style.css` to modify the CSS variables:
+
 ```css
 :root {
     --primary-accent: #38B2AC;  /* Change this for primary color */
